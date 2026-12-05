@@ -1,0 +1,190 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0b1220;
+  color: #ffffff;
+}
+
+/* Navigation bar */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background-color: #111c30;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #60a5fa;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #d1d5db;
+  margin-left: 30px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #60a5fa;
+}
+
+/* Hero section */
+
+.hero {
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background: linear-gradient(120deg, #111c30, #172d50);
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.tagline {
+  color: #60a5fa;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #60a5fa;
+}
+
+.hero-description {
+  color: #cbd5e1;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background-color: #2563eb;
+  color: white;
+  text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 7px;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Module cards */
+
+.modules {
+  padding: 70px 8%;
+  text-align: center;
+}
+
+.modules h2,
+.about h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.section-description {
+  color: #94a3b8;
+  margin-bottom: 40px;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.module-card {
+  background-color: #16243a;
+  padding: 30px 24px;
+  border: 1px solid #263b59;
+  border-radius: 12px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.module-card:hover {
+  transform: translateY(-6px);
+  border-color: #60a5fa;
+}
+
+.card-icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.module-card h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #60a5fa;
+}
+
+.module-card p {
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+/* About section */
+
+.about {
+  padding: 60px 10%;
+  background-color: #111c30;
+  text-align: center;
+}
+
+.about p {
+  max-width: 700px;
+  margin: auto;
+  color: #cbd5e1;
+  line-height: 1.8;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links a {
+    margin: 0 8px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+}

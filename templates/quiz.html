@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberShield | Cybersecurity Quiz</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f7fb;
+        margin: 0;
+        padding: 30px;
+        color: #222;
+      }
+
+      .container {
+        max-width: 750px;
+        margin: auto;
+      }
+
+      h1 {
+        color: #173b67;
+        text-align: center;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+      }
+
+      .question {
+        background: white;
+        padding: 20px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #00000010;
+      }
+
+      .question p {
+        font-weight: bold;
+      }
+
+      label {
+        display: block;
+        margin: 12px 0;
+        cursor: pointer;
+      }
+
+      button {
+        background: #1765a8;
+        color: white;
+        border: none;
+        padding: 13px 25px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background: #104b80;
+      }
+
+      #result {
+        margin-top: 25px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        display: none;
+        text-align: center;
+      }
+
+      .back {
+        display: inline-block;
+        margin-top: 20px;
+        color: #1765a8;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Cybersecurity Awareness Quiz</h1>
+
+      <p class="subtitle">
+        Test your knowledge and learn how to stay safe online!
+      </p>
+
+      <form id="quizForm">
+        <div class="question">
+          <p>1. What should you do if you receive a suspicious link?</p>
+          <label
+            ><input type="radio" name="q1" value="a" /> Click it
+            immediately</label
+          >
+          <label
+            ><input type="radio" name="q1" value="b" /> Verify it before
+            opening</label
+          >
+          <label
+            ><input type="radio" name="q1" value="c" /> Share it with
+            friends</label
+          >
+        </div>
+
+        <div class="question">
+          <p>2. What should you do if someone asks for your OTP?</p>
+          <label><input type="radio" name="q2" value="a" /> Share it</label>
+          <label
+            ><input type="radio" name="q2" value="b" /> Send it through
+            email</label
+          >
+          <label
+            ><input type="radio" name="q2" value="c" /> Never share it</label
+          >
+        </div>
+
+        <div class="question">
+          <p>3. What is a common sign of a digital arrest scam?</p>
+          <label
+            ><input type="radio" name="q3" value="a" /> Threatening someone with
+            immediate arrest over a video call</label
+          >
+          <label
+            ><input type="radio" name="q3" value="b" /> Receiving a normal
+            delivery update</label
+          >
+          <label
+            ><input type="radio" name="q3" value="c" /> Getting a birthday
+            message</label
+          >
+        </div>
+
+        <div class="question">
+          <p>4. Which app permission can be sensitive if misused?</p>
+          <label
+            ><input type="radio" name="q4" value="a" /> Wallpaper access</label
+          >
+          <label><input type="radio" name="q4" value="b" /> SMS access</label>
+          <label
+            ><input type="radio" name="q4" value="c" /> Screen brightness</label
+          >
+        </div>
+
+        <div class="question">
+          <p>5. What is the cybercrime helpline number in India?</p>
+          <label><input type="radio" name="q5" value="a" /> 100</label>
+          <label><input type="radio" name="q5" value="b" /> 101</label>
+          <label><input type="radio" name="q5" value="c" /> 1930</label>
+        </div>
+
+        <button type="submit">Submit Quiz</button>
+      </form>
+
+      <div id="result"></div>
+
+      <a href="/dashboard" class="back">← Back to Dashboard</a>
+    </div>
+
+    <script>
+      document
+        .getElementById("quizForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const answers = {
+            q1: "b",
+            q2: "c",
+            q3: "a",
+            q4: "b",
+            q5: "c",
+          };
+
+          let score = 0;
+
+          for (let question in answers) {
+            const selected = document.querySelector(
+              'input[name="' + question + '"]:checked',
+            );
+
+            if (selected && selected.value === answers[question]) {
+              score++;
+            }
+          }
+
+          const result = document.getElementById("result");
+          result.style.display = "block";
+          result.innerHTML =
+            "<h2>Your Score: " +
+            score +
+            " / 5</h2><p>" +
+            (score === 5
+              ? "Excellent! You have strong cybersecurity awareness."
+              : "Good attempt! Keep learning to improve your cyber safety knowledge.") +
+            "</p>";
+
+          result.scrollIntoView({ behavior: "smooth" });
+        });
+    </script>
+  </body>
+</html>

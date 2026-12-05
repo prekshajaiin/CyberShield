@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analysis Results | CyberShield</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">🛡 CyberShield</div>
+
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#modules">Explore</a>
+        <a href="/#about">About</a>
+      </div>
+    </nav>
+
+    <section class="modules">
+      <h2>Security Analysis Results</h2>
+
+      <p class="section-description">
+        Here is the result of your security assessment.
+      </p>
+
+      <div class="module-card" style="max-width: 650px; margin: auto">
+        <h3>{{ module_name }}</h3>
+
+        <div style="text-align: center; padding: 25px">
+          <h1 style="color: #60a5fa; font-size: 55px">
+            {{ result.risk_score }}/100
+          </h1>
+
+          <h2>{{ result.risk_level }} Risk</h2>
+        </div>
+
+        <hr />
+
+        <h3 style="color: #60a5fa">Detected Warning Signs</h3>
+
+        {% if result.detected_patterns %}
+
+        <ul>
+          {% for pattern in result.detected_patterns %}
+          <li style="margin: 12px 0">{{ pattern }}</li>
+          {% endfor %}
+        </ul>
+
+        {% else %}
+
+        <p>No specific warning signs were identified.</p>
+
+        {% endif %}
+
+        <hr />
+
+        <h3 style="color: #60a5fa">Safety Recommendations</h3>
+
+        {% if result.recommendations %}
+
+        <ul>
+          {% for recommendation in result.recommendations %}
+          <li style="margin: 12px 0">{{ recommendation }}</li>
+          {% endfor %}
+        </ul>
+
+        {% endif %}
+
+        <p style="color: #94a3b8; margin-top: 25px">
+          This is an indicative assessment, not a confirmation of fraud or
+          malware.
+        </p>
+
+        <a href="/dashboard" class="primary-btn"> Back to Dashboard </a>
+      </div>
+    </section>
+
+    <footer>© 2026 CyberShield | Cyber Security Awareness Platform</footer>
+  </body>
+</html>

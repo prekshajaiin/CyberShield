@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Centre | CyberShield</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+
+    <style>
+      .learning-hero {
+        text-align: center;
+        padding: 65px 20px 45px;
+      }
+
+      .learning-hero h1 {
+        font-size: 38px;
+        color: #60a5fa;
+        margin-bottom: 15px;
+      }
+
+      .learning-hero p {
+        color: #94a3b8;
+        font-size: 16px;
+      }
+
+      .topics-container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      .topics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+        margin: 30px 0 55px;
+      }
+
+      .topic-card {
+        display: block;
+        text-decoration: none;
+        color: #e2e8f0;
+        background: #172941;
+        border: 1px solid #293e5c;
+        border-radius: 12px;
+        padding: 25px;
+        transition: 0.3s;
+      }
+
+      .topic-card:hover {
+        transform: translateY(-5px);
+        border-color: #60a5fa;
+        background: #1d3554;
+      }
+
+      .topic-icon {
+        font-size: 32px;
+        margin-bottom: 15px;
+      }
+
+      .topic-card h3 {
+        color: #60a5fa;
+        margin-bottom: 12px;
+      }
+
+      .topic-card p {
+        color: #cbd5e1;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .topic-card span {
+        display: inline-block;
+        margin-top: 15px;
+        color: #60a5fa;
+        font-size: 14px;
+      }
+
+      .learning-section {
+        background: #172941;
+        border: 1px solid #293e5c;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 22px;
+        scroll-margin-top: 90px;
+      }
+
+      .learning-section h2 {
+        color: #60a5fa;
+        margin-bottom: 15px;
+      }
+
+      .learning-section p,
+      .learning-section li {
+        color: #cbd5e1;
+        line-height: 1.8;
+      }
+
+      .learning-section h3 {
+        margin: 20px 0 10px;
+        color: #e2e8f0;
+      }
+
+      .example-box {
+        background: #0b1424;
+        border-left: 4px solid #f87171;
+        border-radius: 6px;
+        padding: 18px;
+        margin: 15px 0;
+      }
+
+      .example-box p {
+        color: #fca5a5;
+      }
+
+      .safety-box {
+        background: #102b29;
+        border-left: 4px solid #4ade80;
+        border-radius: 6px;
+        padding: 15px;
+        margin-top: 15px;
+      }
+
+      .safety-box li {
+        color: #bbf7d0;
+      }
+
+      .learning-section details {
+        margin-top: 15px;
+      }
+
+      .learning-section summary {
+        color: #60a5fa;
+        cursor: pointer;
+        font-weight: bold;
+        padding: 10px 0;
+      }
+
+      .report-number {
+        color: #4ade80;
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      @media (max-width: 600px) {
+        .learning-hero h1 {
+          font-size: 28px;
+        }
+
+        .learning-section {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">🛡 CyberShield</div>
+
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#modules">Explore</a>
+        <a href="/#about">About</a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="learning-hero">
+      <h1>Learn. Identify. Stay Protected.</h1>
+
+      <p>
+        Welcome to the CyberShield Learning Centre. Explore cybersecurity topics
+        and protect yourself online.
+      </p>
+    </section>
+
+    <div class="topics-container">
+      <h2 style="color: #e2e8f0; text-align: center">
+        Explore Learning Topics
+      </h2>
+
+      <p style="color: #94a3b8; text-align: center">
+        Select a topic to learn more about it.
+      </p>
+
+      <!-- TOPIC CARDS -->
+
+      <div class="topics-grid">
+        <a href="#phishing" class="topic-card">
+          <div class="topic-icon">📩</div>
+          <h3>Phishing Awareness</h3>
+          <p>Learn to identify fake emails, messages and suspicious links.</p>
+          <span>Explore Topic →</span>
+        </a>
+
+        <a href="#digital-arrest" class="topic-card">
+          <div class="topic-icon">🚨</div>
+          <h3>Digital Arrest Scams</h3>
+          <p>Understand impersonation scams and threatening messages.</p>
+          <span>Explore Topic →</span>
+        </a>
+
+        <a href="#malicious-apps" class="topic-card">
+          <div class="topic-icon">📱</div>
+          <h3>Malicious Applications</h3>
+          <p>Understand dangerous app permissions and installation risks.</p>
+          <span>Explore Topic →</span>
+        </a>
+
+        <a href="#online-safety" class="topic-card">
+          <div class="topic-icon">🔐</div>
+          <h3>Online Safety</h3>
+          <p>Discover essential habits for protecting your digital identity.</p>
+          <span>Explore Topic →</span>
+        </a>
+
+        <a href="#reporting" class="topic-card">
+          <div class="topic-icon">📝</div>
+          <h3>Report Cybercrime</h3>
+          <p>Learn how and where to report cybercrime in India.</p>
+          <span>Explore Topic →</span>
+        </a>
+      </div>
+
+      <!-- PHISHING -->
+
+      <section class="learning-section" id="phishing">
+        <h2>📩 Understanding Phishing</h2>
+
+        <p>
+          Phishing is a cyber attack in which criminals use fake emails,
+          messages or websites to trick people into sharing sensitive
+          information such as passwords, OTPs and banking details.
+        </p>
+
+        <details>
+          <summary>View a phishing example</summary>
+
+          <div class="example-box">
+            <p>
+              "Your bank account will be blocked today! Click this link
+              immediately to complete your KYC: www.fake-bank-example.com"
+            </p>
+            <p>This is a fictional example of a phishing message.</p>
+          </div>
+        </details>
+
+        <div class="safety-box">
+          <h3>✓ How to Stay Safe</h3>
+          <ul>
+            <li>Never click suspicious links.</li>
+            <li>Check the sender's email address.</li>
+            <li>Never share OTPs or passwords.</li>
+            <li>Visit official websites directly.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- DIGITAL ARREST -->
+
+      <section class="learning-section" id="digital-arrest">
+        <h2>🚨 Understanding Digital Arrest Scams</h2>
+
+        <p>
+          Digital arrest scams involve criminals impersonating police officers
+          or government authorities. They may threaten people with arrest or
+          legal action to force them into transferring money.
+        </p>
+
+        <details>
+          <summary>View a digital arrest scam example</summary>
+
+          <div class="example-box">
+            <p>
+              "You are involved in a serious investigation. Stay on this video
+              call and transfer money immediately to avoid arrest."
+            </p>
+            <p>This is a fictional example of a scam message.</p>
+          </div>
+        </details>
+
+        <div class="safety-box">
+          <h3>✓ How to Stay Safe</h3>
+          <ul>
+            <li>Do not panic because of threats.</li>
+            <li>Do not transfer money under pressure.</li>
+            <li>Never share banking information or OTPs.</li>
+            <li>Verify claims through official channels.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- MALICIOUS APPLICATIONS -->
+
+      <section class="learning-section" id="malicious-apps">
+        <h2>📱 Malicious Application Awareness</h2>
+
+        <p>
+          Some applications may misuse permissions to access personal
+          information. Always check what permissions an application requests
+          before installing it.
+        </p>
+
+        <details>
+          <summary>Understand common application permissions</summary>
+
+          <ul>
+            <li><b>Camera:</b> Access to your camera.</li>
+            <li><b>Microphone:</b> Access to audio recording.</li>
+            <li><b>Location:</b> Access to your location.</li>
+            <li><b>Contacts:</b> Access to your contact list.</li>
+            <li><b>SMS:</b> Access to text messages.</li>
+            <li><b>Storage:</b> Access to files.</li>
+            <li>
+              <b>Accessibility:</b> Potentially extensive control over device
+              interactions.
+            </li>
+          </ul>
+        </details>
+
+        <div class="safety-box">
+          <h3>✓ How to Stay Safe</h3>
+          <ul>
+            <li>Download apps from trusted sources.</li>
+            <li>Review permissions before granting access.</li>
+            <li>Avoid installing unknown APK files.</li>
+            <li>Remove unnecessary permissions.</li>
+          </ul>
+          <p>
+            Remember: Permissions alone do not prove an application is
+            malicious. Consider whether they are necessary for the app's
+            features.
+          </p>
+        </div>
+      </section>
+
+      <!-- ONLINE SAFETY -->
+
+      <section class="learning-section" id="online-safety">
+        <h2>🔐 Online Safety Do's and Don'ts</h2>
+
+        <div class="safety-box">
+          <h3>✓ Do's</h3>
+          <ul>
+            <li>Use strong and unique passwords.</li>
+            <li>Enable two-factor authentication.</li>
+            <li>Keep applications and devices updated.</li>
+            <li>Verify suspicious messages.</li>
+            <li>Use trusted websites and applications.</li>
+          </ul>
+        </div>
+
+        <div class="example-box" style="border-left-color: #f87171">
+          <h3 style="color: #f87171">✗ Don'ts</h3>
+          <ul>
+            <li>Don't share OTPs or passwords.</li>
+            <li>Don't click unknown links.</li>
+            <li>Don't install applications from suspicious sources.</li>
+            <li>Don't share personal information with strangers.</li>
+            <li>Don't send money because of threats or pressure.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CYBERCRIME REPORTING -->
+
+      <section class="learning-section" id="reporting">
+        <h2>📝 How to Report Cybercrime in India</h2>
+
+        <p>
+          If you become a victim of cybercrime, report the incident through the
+          Government of India's National Cyber Crime Reporting Portal.
+        </p>
+
+        <h3>Cyber Financial Fraud Helpline</h3>
+
+        <div class="report-number">1930</div>
+
+        <p>Important reporting steps:</p>
+
+        <ol>
+          <li>Report suspected financial fraud immediately by calling 1930.</li>
+          <li>Submit a complaint through the official cybercrime portal.</li>
+          <li>Preserve relevant evidence and transaction details.</li>
+          <li>Contact your bank through its verified official channel.</li>
+        </ol>
+
+        <a
+          href="https://cybercrime.gov.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="primary-btn"
+        >
+          Visit Official Reporting Portal →
+        </a>
+      </section>
+    </div>
+
+    <footer>© 2026 CyberShield | Cyber Security Awareness Platform</footer>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing Detection | CyberShield</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">🛡 CyberShield</div>
+
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#modules">Explore</a>
+        <a href="/#about">About</a>
+      </div>
+    </nav>
+
+    <section class="modules">
+      <h2>Phishing Detection</h2>
+
+      <p class="section-description">
+        Check suspicious messages, emails and URLs to identify possible phishing
+        attempts.
+      </p>
+
+      <div class="module-card" style="max-width: 650px; margin: auto">
+        <form action="/analyze-phishing" method="POST">
+          <label for="message">Enter suspicious message or email</label>
+
+          <textarea
+            id="message"
+            name="message"
+            rows="6"
+            placeholder="Paste your suspicious message or email here..."
+            style="
+              width: 100%;
+              padding: 12px;
+              margin: 15px 0;
+              border-radius: 6px;
+            "
+            required
+          ></textarea>
+
+          <label for="url">Suspicious URL (optional)</label>
+
+          <input
+            type="text"
+            id="url"
+            name="url"
+            placeholder="https://example.com"
+            style="
+              width: 100%;
+              padding: 12px;
+              margin: 15px 0;
+              border-radius: 6px;
+            "
+          />
+
+          <button type="submit" class="primary-btn">Analyze Message →</button>
+        </form>
+      </div>
+
+      <p style="color: #94a3b8; margin-top: 25px">
+        Note: Do not enter real passwords, OTPs or personal information.
+      </p>
+    </section>
+
+    <footer>© 2026 CyberShield | Cyber Security Awareness Platform</footer>
+  </body>
+</html>

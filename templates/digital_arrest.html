@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Arrest Awareness | CyberShield</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">🛡 CyberShield</div>
+
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#modules">Explore</a>
+        <a href="/#about">About</a>
+      </div>
+    </nav>
+
+    <section class="modules">
+      <h2>Digital Arrest Scam Awareness</h2>
+
+      <p class="section-description">
+        Check suspicious messages and identify possible digital arrest scams and
+        impersonation attempts.
+      </p>
+
+      <div class="module-card" style="max-width: 650px; margin: auto">
+        <form action="/analyze-digital-arrest" method="POST">
+          <label for="message">
+            Enter suspicious message or conversation
+          </label>
+
+          <textarea
+            id="message"
+            name="message"
+            rows="7"
+            placeholder="Paste the suspicious message or describe the call..."
+            style="
+              width: 100%;
+              padding: 12px;
+              margin: 15px 0;
+              border-radius: 6px;
+            "
+            required
+          ></textarea>
+
+          <button type="submit" class="primary-btn">Analyze Message →</button>
+        </form>
+      </div>
+
+      <div style="max-width: 650px; margin: 30px auto; text-align: left">
+        <h3 style="color: #60a5fa; margin-bottom: 15px">
+          Important Safety Reminders
+        </h3>
+
+        <p style="color: #cbd5e1; line-height: 2">
+          ⚠️ Government officials do not conduct arrests through video calls.
+          <br />
+          ⚠️ Never share OTPs, banking details or passwords.
+          <br />
+          ⚠️ Never transfer money because someone threatens you.
+          <br />
+          ⚠️ Verify suspicious claims through official channels.
+        </p>
+      </div>
+    </section>
+
+    <footer>© 2026 CyberShield | Cyber Security Awareness Platform</footer>
+  </body>
+</html>

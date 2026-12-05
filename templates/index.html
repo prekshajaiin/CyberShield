@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberShield | Cyber Security Awareness</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">🛡 CyberShield</div>
+
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#modules">Explore</a>
+        <a href="/#about">About</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="tagline">YOUR DIGITAL SAFETY MATTERS</p>
+
+        <h1>Stay Safe in the <span>Digital World</span></h1>
+
+        <p class="hero-description">
+          Identify potential cyber threats, understand online scams and protect
+          yourself with CyberShield.
+        </p>
+
+        <a href="/dashboard" class="primary-btn"> Go to Dashboard → </a>
+      </div>
+    </section>
+
+    <section class="modules" id="modules">
+      <h2>Explore Our Security Tools</h2>
+
+      <p class="section-description">
+        Learn to identify common cyber threats and stay protected.
+      </p>
+
+      <div class="card-container">
+        <div class="module-card">
+          <div class="card-icon">📩</div>
+          <h3>Phishing Detection</h3>
+          <p>
+            Identify suspicious messages, emails and links that may attempt to
+            steal your information.
+          </p>
+        </div>
+
+        <div class="module-card">
+          <div class="card-icon">🚨</div>
+          <h3>Digital Arrest Awareness</h3>
+          <p>
+            Recognize impersonation, fake arrest threats and financial demands
+            used in digital arrest scams.
+          </p>
+        </div>
+
+        <div class="module-card">
+          <div class="card-icon">📱</div>
+          <h3>Malicious App Awareness</h3>
+          <p>
+            Understand application permissions and identify potentially risky
+            installation practices.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>About CyberShield</h2>
+      <p>
+        CyberShield is a cyber security awareness platform designed to help
+        people recognize digital threats and make safer decisions online.
+      </p>
+    </section>
+
+    <footer>
+      <p>© 2026 CyberShield | Cyber Security Awareness Platform</p>
+    </footer>
+  </body>
+</html>

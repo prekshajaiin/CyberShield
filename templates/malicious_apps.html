@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Malicious App Awareness | CyberShield</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">🛡 CyberShield</div>
+
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#modules">Explore</a>
+        <a href="/#about">About</a>
+      </div>
+    </nav>
+
+    <section class="modules">
+      <h2>Malicious App Awareness</h2>
+
+      <p class="section-description">
+        Assess application permissions and understand potential security risks.
+      </p>
+
+      <div class="module-card" style="max-width: 650px; margin: auto">
+        <form action="/analyze-app" method="POST">
+          <label for="app_name">Application Name</label>
+
+          <input
+            type="text"
+            id="app_name"
+            name="app_name"
+            placeholder="Enter application name"
+            style="
+              width: 100%;
+              padding: 12px;
+              margin: 12px 0 20px;
+              border-radius: 6px;
+            "
+            required
+          />
+
+          <label for="source">Installation Source</label>
+
+          <select
+            id="source"
+            name="source"
+            style="
+              width: 100%;
+              padding: 12px;
+              margin: 12px 0 20px;
+              border-radius: 6px;
+            "
+            required
+          >
+            <option value="">Select installation source</option>
+            <option value="official_store">Official App Store</option>
+            <option value="official_website">Official Website</option>
+            <option value="third_party">Third-party Website</option>
+            <option value="unknown">Unknown Source</option>
+          </select>
+
+          <label>Application Permissions</label>
+
+          <p style="color: #cbd5e1; margin: 10px 0">
+            Select the permissions requested by the application:
+          </p>
+
+          <div style="text-align: left; line-height: 2.3">
+            <label>
+              <input type="checkbox" name="permissions" value="camera" />
+              Camera
+            </label>
+            <br />
+
+            <label>
+              <input type="checkbox" name="permissions" value="microphone" />
+              Microphone
+            </label>
+            <br />
+
+            <label>
+              <input type="checkbox" name="permissions" value="location" />
+              Location
+            </label>
+            <br />
+
+            <label>
+              <input type="checkbox" name="permissions" value="contacts" />
+              Contacts
+            </label>
+            <br />
+
+            <label>
+              <input type="checkbox" name="permissions" value="sms" />
+              SMS
+            </label>
+            <br />
+
+            <label>
+              <input type="checkbox" name="permissions" value="storage" />
+              Storage / Files
+            </label>
+            <br />
+
+            <label>
+              <input type="checkbox" name="permissions" value="phone" />
+              Phone
+            </label>
+          </div>
+
+          <button type="submit" class="primary-btn" style="margin-top: 20px">
+            Analyze App →
+          </button>
+        </form>
+      </div>
+
+      <p style="color: #94a3b8; margin-top: 25px">
+        Note: Permissions alone do not prove that an application is malicious.
+        Review whether they are necessary for its features.
+      </p>
+    </section>
+
+    <footer>© 2026 CyberShield | Cyber Security Awareness Platform</footer>
+  </body>
+</html>
