@@ -88,116 +88,58 @@
         Test your knowledge and learn how to stay safe online!
       </p>
 
-      <form id="quizForm">
+      {% if score is not defined %}
+      <form action="/submit-quiz" method="POST" id="quizForm">
+        {% for q in questions %}
         <div class="question">
-          <p>1. What should you do if you receive a suspicious link?</p>
-          <label
-            ><input type="radio" name="q1" value="a" /> Click it
-            immediately</label
-          >
-          <label
-            ><input type="radio" name="q1" value="b" /> Verify it before
-            opening</label
-          >
-          <label
-            ><input type="radio" name="q1" value="c" /> Share it with
-            friends</label
-          >
-        </div>
+          <h3>{{ loop.index }}. {{ q.question }}</h3>
 
-        <div class="question">
-          <p>2. What should you do if someone asks for your OTP?</p>
-          <label><input type="radio" name="q2" value="a" /> Share it</label>
-          <label
-            ><input type="radio" name="q2" value="b" /> Send it through
-            email</label
-          >
-          <label
-            ><input type="radio" name="q2" value="c" /> Never share it</label
-          >
+          {% for option in q.options %}
+          <label>
+            <input
+              type="radio"
+              name="q{{ q.id }}"
+              value="{{ ['A', 'B', 'C', 'D'][loop.index0] }}"
+              required
+            />
+            {{ option }}
+          </label>
+          <br />
+          {% endfor %}
         </div>
-
-        <div class="question">
-          <p>3. What is a common sign of a digital arrest scam?</p>
-          <label
-            ><input type="radio" name="q3" value="a" /> Threatening someone with
-            immediate arrest over a video call</label
-          >
-          <label
-            ><input type="radio" name="q3" value="b" /> Receiving a normal
-            delivery update</label
-          >
-          <label
-            ><input type="radio" name="q3" value="c" /> Getting a birthday
-            message</label
-          >
-        </div>
-
-        <div class="question">
-          <p>4. Which app permission can be sensitive if misused?</p>
-          <label
-            ><input type="radio" name="q4" value="a" /> Wallpaper access</label
-          >
-          <label><input type="radio" name="q4" value="b" /> SMS access</label>
-          <label
-            ><input type="radio" name="q4" value="c" /> Screen brightness</label
-          >
-        </div>
-
-        <div class="question">
-          <p>5. What is the cybercrime helpline number in India?</p>
-          <label><input type="radio" name="q5" value="a" /> 100</label>
-          <label><input type="radio" name="q5" value="b" /> 101</label>
-          <label><input type="radio" name="q5" value="c" /> 1930</label>
-        </div>
+        {% endfor %}
 
         <button type="submit">Submit Quiz</button>
       </form>
+      {% endif %} {% if score is defined %}
 
-      <div id="result"></div>
+      <div class="quiz-result">
+        <h2>Quiz Results</h2>
+
+        <h3>Your Score: {{ score }} / {{ total }}</h3>
+
+        <h3>Answer Review</h3>
+
+        {% for item in feedback %}
+        <div class="answer-review">
+          <p><strong>{{ loop.index }}. {{ item.question }}</strong></p>
+
+          {% if item.is_correct %}
+          <p>Correct!</p>
+          {% else %}
+          <p>Incorrect.</p>
+          <p>Your answer: {{ item.selected_answer or "Not answered" }}</p>
+          <p>Correct answer: {{ item.correct_answer }}</p>
+          {% endif %}
+
+          <p>Explanation: {{ item.explanation }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% endif %}
 
       <a href="/dashboard" class="back">← Back to Dashboard</a>
     </div>
-
-    <script>
-      document
-        .getElementById("quizForm")
-        .addEventListener("submit", function (event) {
-          event.preventDefault();
-
-          const answers = {
-            q1: "b",
-            q2: "c",
-            q3: "a",
-            q4: "b",
-            q5: "c",
-          };
-
-          let score = 0;
-
-          for (let question in answers) {
-            const selected = document.querySelector(
-              'input[name="' + question + '"]:checked',
-            );
-
-            if (selected && selected.value === answers[question]) {
-              score++;
-            }
-          }
-
-          const result = document.getElementById("result");
-          result.style.display = "block";
-          result.innerHTML =
-            "<h2>Your Score: " +
-            score +
-            " / 5</h2><p>" +
-            (score === 5
-              ? "Excellent! You have strong cybersecurity awareness."
-              : "Good attempt! Keep learning to improve your cyber safety knowledge.") +
-            "</p>";
-
-          result.scrollIntoView({ behavior: "smooth" });
-        });
-    </script>
   </body>
 </html>

@@ -117,6 +117,121 @@
             </label>
           </div>
 
+          <label>Permissions that seem unnecessary for this application</label>
+
+          <p style="color: #cbd5e1; margin: 10px 0">
+            From the permissions selected above, choose any that do not seem
+            necessary for the application's features:
+          </p>
+
+          <div style="text-align: left; line-height: 2.3">
+            <label>
+              <input
+                type="checkbox"
+                name="unnecessary_permissions"
+                value="camera"
+              />
+              Camera
+            </label>
+            <br />
+
+            <label>
+              <input
+                type="checkbox"
+                name="unnecessary_permissions"
+                value="microphone"
+              />
+              Microphone
+            </label>
+            <br />
+
+            <label>
+              <input
+                type="checkbox"
+                name="unnecessary_permissions"
+                value="location"
+              />
+              Location
+            </label>
+            <br />
+
+            <label>
+              <input
+                type="checkbox"
+                name="unnecessary_permissions"
+                value="contacts"
+              />
+              Contacts
+            </label>
+            <br />
+
+            <label>
+              <input
+                type="checkbox"
+                name="unnecessary_permissions"
+                value="sms"
+              />
+              SMS
+            </label>
+            <br />
+
+            <label>
+              <input
+                type="checkbox"
+                name="unnecessary_permissions"
+                value="storage"
+              />
+              Storage / Files
+            </label>
+            <br />
+
+            <label>
+              <input
+                type="checkbox"
+                name="unnecessary_permissions"
+                value="phone"
+              />
+              Phone
+            </label>
+          </div>
+
+          <button
+            type="button"
+            class="primary-btn"
+            onclick="
+              document.getElementById('app_name').value =
+                'Simple Calculator Plus';
+              document.getElementById('source').value = 'third_party';
+
+              document
+                .querySelectorAll('input[name=permissions]')
+                .forEach((checkbox) => (checkbox.checked = false));
+
+              document
+                .querySelectorAll('input[name=unnecessary_permissions]')
+                .forEach((checkbox) => (checkbox.checked = false));
+
+              ['camera', 'contacts', 'sms', 'location'].forEach(
+                (permission) => {
+                  document.querySelector(
+                    'input[name=permissions][value=' + permission + ']',
+                  ).checked = true;
+                },
+              );
+
+              ['contacts', 'sms', 'location'].forEach((permission) => {
+                document.querySelector(
+                  'input[name=unnecessary_permissions][value=' +
+                    permission +
+                    ']',
+                ).checked = true;
+              });
+            "
+            style="margin-top: 20px; margin-right: 10px"
+          >
+            Try Sample
+          </button>
+
           <button type="submit" class="primary-btn" style="margin-top: 20px">
             Analyze App →
           </button>
