@@ -6,6 +6,10 @@ import ipaddress
 from urllib.parse import urlparse
 
 
+# Maximum allowed message length
+MAX_MESSAGE_LENGTH = 5000
+
+
 # 1. Suspicious keywords
 SUSPICIOUS_KEYWORDS = [
     "password",
@@ -60,17 +64,26 @@ DECEPTIVE_PATTERNS = [
 
 def analyze_phishing(message):
 
-    # Check input
+    # 5. Validate input before processing
     if not isinstance(message, str):
         raise TypeError("Message must be a string.")
 
+    if not message.strip():
+        raise ValueError("Message cannot be empty.")
+
+    if len(message) > MAX_MESSAGE_LENGTH:
+        raise ValueError(
+            "Message exceeds the maximum allowed length of 5000 characters."
+        )
+
+    # Start analysis only after validation
     risk_score = 0
     detected_patterns = []
     explanations = []
 
     message = message.lower()
 
-    # 5. Check suspicious keywords
+    # 6. Check suspicious keywords
     if any(word in message for word in SUSPICIOUS_KEYWORDS):
         risk_score += 25
 
@@ -81,7 +94,7 @@ def analyze_phishing(message):
             "sensitive information such as passwords, OTPs or bank details."
         )
 
-    # 6. Check urgent language
+    # 7. Check urgent language
     if any(word in message for word in URGENT_WORDS):
         risk_score += 25
 
@@ -92,7 +105,7 @@ def analyze_phishing(message):
             "into acting quickly."
         )
 
-    # 7. Check threatening language
+    # 8. Check threatening language
     matched_threats = [
         word for word in THREAT_WORDS if word in message
     ]
@@ -108,7 +121,7 @@ def analyze_phishing(message):
             "frighten or force the recipient to act."
         )
 
-    # 8. Check deceptive message patterns
+    # 9. Check deceptive message patterns
     if any(word in message for word in DECEPTIVE_PATTERNS):
         risk_score += 35
 
@@ -119,13 +132,13 @@ def analyze_phishing(message):
             "rewards, identity verification or payment requests."
         )
 
-    # 9. Extract URLs from the message
+    # 10. Extract URLs from the message
     urls = re.findall(
         r'https?://[^\s]+|www\.[^\s]+',
         message
     )
 
-    # 10. Check suspicious URL structures
+    # 11. Check suspicious URL structures
     for url in urls:
 
         url = url.rstrip(".,!?;:)")
@@ -147,7 +160,9 @@ def analyze_phishing(message):
 
         if not hostname:
             suspicious_url = True
-            url_reasons.append("URL has an invalid or missing hostname")
+            url_reasons.append(
+                "URL has an invalid or missing hostname"
+            )
 
         else:
             hostname = hostname.lower()
@@ -156,14 +171,18 @@ def analyze_phishing(message):
             if parsed_url.scheme != "https":
                 suspicious_url = True
                 url_score = max(url_score, 30)
-                url_reasons.append("URL uses HTTP instead of HTTPS")
+                url_reasons.append(
+                    "URL uses HTTP instead of HTTPS"
+                )
 
             # Check IP address instead of domain name
             try:
                 ipaddress.ip_address(hostname)
                 suspicious_url = True
                 url_score = max(url_score, 40)
-                url_reasons.append("URL uses an IP address instead of a domain")
+                url_reasons.append(
+                    "URL uses an IP address instead of a domain"
+                )
 
             except ValueError:
                 pass
@@ -171,12 +190,16 @@ def analyze_phishing(message):
             # Check excessive subdomains
             if hostname.count(".") >= 3:
                 suspicious_url = True
-                url_reasons.append("URL contains excessive subdomains")
+                url_reasons.append(
+                    "URL contains excessive subdomains"
+                )
 
             # Check misleading @ symbol
             if "@" in parsed_url.netloc:
                 suspicious_url = True
-                url_reasons.append("URL contains a potentially misleading @ symbol")
+                url_reasons.append(
+                    "URL contains a potentially misleading @ symbol"
+                )
 
             # Check suspicious words in hostname
             if any(
@@ -184,17 +207,23 @@ def analyze_phishing(message):
                 for word in ["login", "verify", "secure", "account"]
             ):
                 suspicious_url = True
-                url_reasons.append("URL contains suspicious keywords in its hostname")
+                url_reasons.append(
+                    "URL contains suspicious keywords in its hostname"
+                )
 
             # Check unusual URL length
             if len(url) > 100:
                 suspicious_url = True
-                url_reasons.append("URL is unusually long")
+                url_reasons.append(
+                    "URL is unusually long"
+                )
 
         if suspicious_url:
             risk_score += url_score
 
-            detected_patterns.append("Suspicious URL structure")
+            detected_patterns.append(
+                "Suspicious URL structure"
+            )
 
             explanations.append(
                 "Suspicious URL characteristics detected: "
@@ -205,10 +234,10 @@ def analyze_phishing(message):
             # Avoid counting multiple suspicious URLs repeatedly
             break
 
-    # 11. Limit risk score to 100
+    # 12. Limit risk score to 100
     risk_score = min(risk_score, 100)
 
-    # 12. Determine risk level
+    # 13. Determine risk level
     # 0-25: Low
     # 26-50: Medium
     # 51-75: High
@@ -226,7 +255,7 @@ def analyze_phishing(message):
     else:
         risk_level = "Low"
 
-    # 13. Generate recommendations
+    # 14. Generate recommendations
     if risk_score >= 26:
         recommendations = [
             "Do not share personal information",
@@ -242,7 +271,7 @@ def analyze_phishing(message):
             "Be careful when opening unknown links"
         ]
 
-    # 14. Return analysis results
+    # 15. Return analysis results
     return {
         "risk_score": risk_score,
         "risk_level": risk_level,

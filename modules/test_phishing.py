@@ -58,7 +58,7 @@ test_cases = [
 ]
 
 
-# Run test cases
+# Run existing test cases
 passed = 0
 failed = 0
 
@@ -70,7 +70,6 @@ for test in test_cases:
 
     print("Result:", result)
 
-    # Check expected score and risk level
     if (
         result["risk_score"] == test["expected_score"]
         and result["risk_level"] == test["expected_level"]
@@ -85,15 +84,51 @@ for test in test_cases:
     else:
 
         print("FAIL: Test result is incorrect")
-        print("Expected score:", test["expected_score"])
-        print("Expected level:", test["expected_level"])
+        failed += 1
+
+
+# Test 8: Exactly 5000 characters
+print("\nTest: Maximum allowed length (5000 characters)")
+
+try:
+    result = analyze_phishing("A" * 5000)
+
+    if result["risk_level"] == "Low":
+        print("PASS: 5000 characters accepted")
+        passed += 1
+    else:
+        print("FAIL: Unexpected result")
+        failed += 1
+
+except Exception as e:
+    print("FAIL:", e)
+    failed += 1
+
+
+# Test 9: Exceeding 5000 characters
+print("\nTest: Exceeding maximum length (5001 characters)")
+
+try:
+    analyze_phishing("A" * 5001)
+
+    print("FAIL: Oversized message was accepted")
+    failed += 1
+
+except ValueError as e:
+
+    if "5000 characters" in str(e):
+        print("PASS: Oversized message rejected")
+        passed += 1
+    else:
+        print("FAIL:", e)
         failed += 1
 
 
 # Display test summary
-print("\n---------- TEST SUMMARY ----------")
+total_tests = len(test_cases) + 2
 
-print("Total tests:", len(test_cases))
+print("\n---------- TEST SUMMARY ----------")
+print("Total tests:", total_tests)
 print("Passed:", passed)
 print("Failed:", failed)
 
