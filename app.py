@@ -3,7 +3,7 @@
 from flask import Flask, render_template, request
 from modules.phishing import analyze_phishing
 from modules.digital_arrest import analyze_digital_arrest
-from modules.malicious_apps import analyze_app
+from modules.permission_advisor import assess_app_permissions
 from modules.database import get_quiz_questions
 
 app = Flask(__name__)
@@ -80,39 +80,30 @@ def analyze_digital_arrest_route():
 def malicious_apps():
     return render_template("malicious_apps.html")
 
-# Malicious app analysis route
+# Application Permission and Privacy Assessment route
 @app.route("/analyze-app", methods=["POST"])
 def analyze_app_route():
-
     app_name = request.form.get("app_name", "").strip()
-    source = request.form.get("source", "unknown")
+    app_category = request.form.get("app_category", "").strip()
     permissions = request.form.getlist("permissions")
-    unnecessary_permissions = request.form.getlist("unnecessary_permissions")
 
     if not app_name:
         return "Please enter the application name.", 400
+    if not app_category:
+        return "Please select the application category.", 400
 
-    # Convert the form's source values to the module's expected values
-    if source in ["official_store", "official_website"]:
-        installation_source = "official"
-    elif source == "third_party":
-        installation_source = "unofficial"
-    else:
-        installation_source = "unknown"
-
-    # Unnecessary permissions will be added to the form in the next step
-    result = analyze_app(
-    app_name,
-    permissions,
-    installation_source,
-    unnecessary_permissions=unnecessary_permissions,
-    broad_permissions=False
-)
-    
+    try:
+        result = assess_app_permissions(
+            app_name=app_name,
+            app_category=app_category,
+            permissions=permissions
+        )
+    except ValueError as error:
+        return str(error), 400
 
     return render_template(
         "result.html",
-        module_name="Malicious Application Awareness",
+        module_name="Application Permission and Privacy Assessment",
         result=result
     )
 

@@ -90,6 +90,29 @@ body {
   background-color: #1d4ed8;
 }
 
+.secondary-btn {
+  display: inline-block;
+  margin: 12px 0 0 8px;
+  padding: 12px 20px;
+  border: 1px solid #60a5fa;
+  border-radius: 7px;
+  color: #bfdbfe;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.secondary-btn:hover {
+  background: #1e3a5f;
+}
+
+.logo {
+  text-decoration: none;
+}
+
+.module-card .primary-btn {
+  margin-top: 18px;
+}
+
 /* Module cards */
 
 .modules {
@@ -110,8 +133,9 @@ body {
 
 .card-container {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
   gap: 25px;
+  align-items: stretch;
 }
 
 .module-card {

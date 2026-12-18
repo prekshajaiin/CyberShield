@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Error | CyberShield</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">🛡 CyberShield</div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#modules">Explore</a>
+        <a href="/#about">About</a>
+      </div>
+    </nav>
+
+    <section class="modules">
+      <h2>Something Went Wrong</h2>
+      <p>We couldn't process your request.</p>
+
+      <div
+        class="module-card"
+        style="max-width: 650px; margin: auto; text-align: center"
+      >
+        <h2 style="color: #f87171">⚠ Input Error</h2>
+
+        {% if module_name %}
+        <h3>{{ module_name }}</h3>
+        {% endif %}
+
+        <p style="margin: 20px 0">{{ error_message }}</p>
+
+        <p style="color: #9ca3af; font-size: 14px">
+          Please check your input and try again.
+        </p>
+
+        <a href="/dashboard" class="btn"> Back to Dashboard </a>
+      </div>
+    </section>
+  </body>
+</html>

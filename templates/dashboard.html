@@ -4,88 +4,73 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard | CyberShield</title>
-
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/style.css') }}"
     />
   </head>
-
   <body>
     <nav class="navbar">
-      <div class="logo">🛡 CyberShield</div>
-
+      <a class="logo" href="/">🛡 CyberShield</a>
       <div class="nav-links">
         <a href="/">Home</a>
         <a href="/dashboard">Dashboard</a>
-        <a href="/#modules">Explore</a>
-        <a href="#about">About</a>
+        <a href="/awareness">Learning Centre</a>
       </div>
     </nav>
 
     <section class="modules">
-      <h2>Welcome to Your Dashboard</h2>
-
+      <p class="tagline">YOUR DIGITAL SAFETY MATTERS</p>
+      <h2>Welcome to CyberShield</h2>
       <p class="section-description">
-        Choose a security tool to explore and protect yourself from common cyber
-        threats.
+        Choose an assessment tool or explore the Learning Centre to build safer
+        online habits.
       </p>
 
       <div class="card-container">
         <div class="module-card">
           <div class="card-icon">📩</div>
-          <h3>Phishing Detection</h3>
+          <h3>Phishing Detection and Awareness</h3>
           <p>
-            Check suspicious messages, emails and URLs for possible phishing
-            indicators.
+            Review suspicious messages and URLs for possible phishing indicators
+            and learn safer next steps.
           </p>
-          <a href="/phishing" class="primary-btn"> Open Tool → </a>
+          <a href="/phishing" class="primary-btn">Open Tool →</a>
         </div>
 
         <div class="module-card">
           <div class="card-icon">🚨</div>
-          <h3>Digital Arrest Awareness</h3>
+          <h3>Cybercrime Impersonation Scam Assessment</h3>
           <p>
-            Identify possible digital arrest scams, impersonation and
-            threatening messages.
+            Assess suspicious messages involving authority impersonation,
+            threats, coercion or money demands.
           </p>
-          <a href="/digital-arrest" class="primary-btn"> Open Tool → </a>
+          <a href="/digital-arrest" class="primary-btn">Open Tool →</a>
         </div>
 
         <div class="module-card">
           <div class="card-icon">📱</div>
-          <h3>Malicious App Awareness</h3>
+          <h3>Application Permission and Privacy Assessment</h3>
           <p>
-            Assess application permissions and understand potential security
-            risks.
+            Review app permissions and consider whether they appear appropriate
+            for the app's stated purpose.
           </p>
-          <a href="/malicious-apps" class="primary-btn"> Open Tool → </a>
+          <a href="/malicious-apps" class="primary-btn">Open Tool →</a>
         </div>
 
         <div class="module-card">
           <div class="card-icon">📚</div>
           <h3>Cybersecurity Learning Centre</h3>
           <p>
-            Learn about phishing, digital arrest scams, malicious applications
-            and online safety.
+            Explore awareness topics, examples, online safety guidance and
+            reporting information.
           </p>
-          <a href="/awareness" class="primary-btn"> Start Learning → </a>
-        </div>
-
-        <div class="module-card">
-          <div class="card-icon">📝</div>
-          <h3>Cybersecurity Quiz</h3>
-          <p>
-            Test your knowledge of phishing, digital arrest scams, malicious
-            applications and online safety.
-          </p>
-          <a href="/quiz" class="primary-btn">Take Quiz →</a>
+          <a href="/awareness" class="primary-btn">Start Learning →</a>
+          <a href="/quiz" class="secondary-btn">Take the Quiz →</a>
         </div>
       </div>
     </section>
 
-    <footer>
-      <p>© 2026 CyberShield | Cyber Security Awareness Platform</p>
-    </footer>
+    <footer>© 2026 CyberShield | Cyber Security Awareness Platform</footer>
   </body>
 </html>

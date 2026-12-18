@@ -145,6 +145,23 @@
         font-size: 28px;
         font-weight: bold;
       }
+      .back-to-top {
+        display: block;
+        width: fit-content;
+        margin: 30px auto 10px;
+        padding: 12px 22px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .back-to-top:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+      }
 
       html {
         scroll-behavior: smooth;
@@ -163,7 +180,7 @@
   </head>
 
   <body>
-    <nav class="navbar">
+    <nav class="navbar" id="top">
       <div class="logo">🛡 CyberShield</div>
 
       <div class="nav-links">
@@ -206,15 +223,15 @@
 
         <a href="#digital-arrest" class="topic-card">
           <div class="topic-icon">🚨</div>
-          <h3>Digital Arrest Scams</h3>
-          <p>Understand impersonation scams and threatening messages.</p>
+          <h3>Cybercrime Impersonation Scams</h3>
+          <p>Understand scams involving people impersonating police or other authorities, threats and pressure to transfer money.</p>
           <span>Explore Topic →</span>
         </a>
 
         <a href="#malicious-apps" class="topic-card">
           <div class="topic-icon">📱</div>
-          <h3>Malicious Applications</h3>
-          <p>Understand dangerous app permissions and installation risks.</p>
+          <h3>Application Permissions and Privacy</h3>
+          <p>Learn how app permissions affect your privacy and why permissions should match an app’s purpose.</p>
           <span>Explore Topic →</span>
         </a>
 
@@ -231,6 +248,11 @@
           <p>Learn how and where to report cybercrime in India.</p>
           <span>Explore Topic →</span>
         </a>
+      </div>
+
+      <div style="text-align: center; margin: 10px 0 35px;">
+        <p style="color: #cbd5e1; margin-bottom: 14px;">Finished exploring the topics? Test what you have learned.</p>
+        <a href="/quiz" class="primary-btn">Take the Cybersecurity Quiz →</a>
       </div>
 
       <!-- PHISHING -->
@@ -265,12 +287,14 @@
             <li>Visit official websites directly.</li>
           </ul>
         </div>
+
+        <a href="#top" class="back-to-top">↑ Back to Top</a>
       </section>
 
-      <!-- DIGITAL ARREST -->
+      <!-- CYBERCRIME IMPERSONATION SCAMS -->
 
       <section class="learning-section" id="digital-arrest">
-        <h2>🚨 Understanding Digital Arrest Scams</h2>
+        <h2>🚨 Understanding Cybercrime Impersonation Scams</h2>
 
         <p>
           Digital arrest scams involve criminals impersonating police officers
@@ -279,7 +303,7 @@
         </p>
 
         <details>
-          <summary>View a digital arrest scam example</summary>
+          <summary>View a cybercrime impersonation scam example</summary>
 
           <div class="example-box">
             <p>
@@ -299,12 +323,13 @@
             <li>Verify claims through official channels.</li>
           </ul>
         </div>
+        <a href="#top" class="back-to-top">↑ Back to Top</a>
       </section>
 
-      <!-- MALICIOUS APPLICATIONS -->
+      <!-- APPLICATION PERMISSIONS AND PRIVACY -->
 
       <section class="learning-section" id="malicious-apps">
-        <h2>📱 Malicious Application Awareness</h2>
+        <h2>📱 Application Permission and Privacy Awareness</h2>
 
         <p>
           Some applications may misuse permissions to access personal
@@ -343,6 +368,7 @@
             features.
           </p>
         </div>
+        <a href="#top" class="back-to-top">↑ Back to Top</a>
       </section>
 
       <!-- ONLINE SAFETY -->
@@ -371,6 +397,7 @@
             <li>Don't send money because of threats or pressure.</li>
           </ul>
         </div>
+        <a href="#top" class="back-to-top">↑ Back to Top</a>
       </section>
 
       <!-- CYBERCRIME REPORTING -->
@@ -404,6 +431,7 @@
         >
           Visit Official Reporting Portal →
         </a>
+        <a href="#top" class="back-to-top">↑ Back to Top</a>
       </section>
     </div>
 

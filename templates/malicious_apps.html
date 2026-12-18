@@ -3,247 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Malicious App Awareness | CyberShield</title>
-
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}"
-    />
+    <title>Application Permission and Privacy Assessment | CyberShield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   </head>
-
   <body>
     <nav class="navbar">
       <div class="logo">🛡 CyberShield</div>
-
       <div class="nav-links">
         <a href="/">Home</a>
         <a href="/dashboard">Dashboard</a>
-        <a href="/#modules">Explore</a>
-        <a href="/#about">About</a>
+        <a href="/awareness">Learning Centre</a>
       </div>
     </nav>
 
     <section class="modules">
-      <h2>Malicious App Awareness</h2>
-
+      <h2>Application Permission and Privacy Assessment</h2>
       <p class="section-description">
-        Assess application permissions and understand potential security risks.
+        Review whether an application's requested permissions appear appropriate for its stated purpose.
       </p>
 
-      <div class="module-card" style="max-width: 650px; margin: auto">
+      <div class="module-card" style="max-width: 700px; margin: auto; text-align: left;">
         <form action="/analyze-app" method="POST">
           <label for="app_name">Application Name</label>
+          <input type="text" id="app_name" name="app_name" placeholder="e.g. Simple Calculator"
+                 maxlength="100" required
+                 style="width: 100%; padding: 12px; margin: 10px 0 20px; border-radius: 6px;" />
 
-          <input
-            type="text"
-            id="app_name"
-            name="app_name"
-            placeholder="Enter application name"
-            style="
-              width: 100%;
-              padding: 12px;
-              margin: 12px 0 20px;
-              border-radius: 6px;
-            "
-            required
-          />
-
-          <label for="source">Installation Source</label>
-
-          <select
-            id="source"
-            name="source"
-            style="
-              width: 100%;
-              padding: 12px;
-              margin: 12px 0 20px;
-              border-radius: 6px;
-            "
-            required
-          >
-            <option value="">Select installation source</option>
-            <option value="official_store">Official App Store</option>
-            <option value="official_website">Official Website</option>
-            <option value="third_party">Third-party Website</option>
-            <option value="unknown">Unknown Source</option>
+          <label for="app_category">Application Category</label>
+          <select id="app_category" name="app_category" required
+                  style="width: 100%; padding: 12px; margin: 10px 0 20px; border-radius: 6px;">
+            <option value="">Select the app's main purpose</option>
+            <option value="calculator">Calculator</option>
+            <option value="photo_editor">Photo Editor</option>
+            <option value="social_media">Social Media</option>
+            <option value="messaging">Messaging</option>
+            <option value="navigation">Navigation</option>
+            <option value="shopping">Shopping</option>
+            <option value="gaming">Gaming</option>
+            <option value="other">Other / Not listed</option>
           </select>
 
-          <label>Application Permissions</label>
-
-          <p style="color: #cbd5e1; margin: 10px 0">
-            Select the permissions requested by the application:
+          <label>Permissions requested by the application</label>
+          <p style="color: #cbd5e1; margin: 8px 0 14px;">
+            Select the permissions shown in the app's device settings or permission prompt.
           </p>
-
-          <div style="text-align: left; line-height: 2.3">
-            <label>
-              <input type="checkbox" name="permissions" value="camera" />
-              Camera
-            </label>
-            <br />
-
-            <label>
-              <input type="checkbox" name="permissions" value="microphone" />
-              Microphone
-            </label>
-            <br />
-
-            <label>
-              <input type="checkbox" name="permissions" value="location" />
-              Location
-            </label>
-            <br />
-
-            <label>
-              <input type="checkbox" name="permissions" value="contacts" />
-              Contacts
-            </label>
-            <br />
-
-            <label>
-              <input type="checkbox" name="permissions" value="sms" />
-              SMS
-            </label>
-            <br />
-
-            <label>
-              <input type="checkbox" name="permissions" value="storage" />
-              Storage / Files
-            </label>
-            <br />
-
-            <label>
-              <input type="checkbox" name="permissions" value="phone" />
-              Phone
-            </label>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0 24px;">
+            {% for value, label in [
+              ('camera', 'Camera'), ('microphone', 'Microphone'),
+              ('contacts', 'Contacts'), ('location', 'Location'),
+              ('sms', 'SMS'), ('accessibility', 'Accessibility'),
+              ('photos', 'Photos and Media'), ('storage', 'Storage'),
+              ('phone', 'Phone'), ('calendar', 'Calendar'),
+              ('nearby_devices', 'Nearby Devices'), ('notifications', 'Notifications')
+            ] %}
+              <label style="display: flex; align-items: center; gap: 9px;">
+                <input type="checkbox" name="permissions" value="{{ value }}" /> {{ label }}
+              </label>
+            {% endfor %}
           </div>
 
-          <label>Permissions that seem unnecessary for this application</label>
-
-          <p style="color: #cbd5e1; margin: 10px 0">
-            From the permissions selected above, choose any that do not seem
-            necessary for the application's features:
-          </p>
-
-          <div style="text-align: left; line-height: 2.3">
-            <label>
-              <input
-                type="checkbox"
-                name="unnecessary_permissions"
-                value="camera"
-              />
-              Camera
-            </label>
-            <br />
-
-            <label>
-              <input
-                type="checkbox"
-                name="unnecessary_permissions"
-                value="microphone"
-              />
-              Microphone
-            </label>
-            <br />
-
-            <label>
-              <input
-                type="checkbox"
-                name="unnecessary_permissions"
-                value="location"
-              />
-              Location
-            </label>
-            <br />
-
-            <label>
-              <input
-                type="checkbox"
-                name="unnecessary_permissions"
-                value="contacts"
-              />
-              Contacts
-            </label>
-            <br />
-
-            <label>
-              <input
-                type="checkbox"
-                name="unnecessary_permissions"
-                value="sms"
-              />
-              SMS
-            </label>
-            <br />
-
-            <label>
-              <input
-                type="checkbox"
-                name="unnecessary_permissions"
-                value="storage"
-              />
-              Storage / Files
-            </label>
-            <br />
-
-            <label>
-              <input
-                type="checkbox"
-                name="unnecessary_permissions"
-                value="phone"
-              />
-              Phone
-            </label>
-          </div>
-
-          <button
-            type="button"
-            class="primary-btn"
-            onclick="
-              document.getElementById('app_name').value =
-                'Simple Calculator Plus';
-              document.getElementById('source').value = 'third_party';
-
-              document
-                .querySelectorAll('input[name=permissions]')
-                .forEach((checkbox) => (checkbox.checked = false));
-
-              document
-                .querySelectorAll('input[name=unnecessary_permissions]')
-                .forEach((checkbox) => (checkbox.checked = false));
-
-              ['camera', 'contacts', 'sms', 'location'].forEach(
-                (permission) => {
-                  document.querySelector(
-                    'input[name=permissions][value=' + permission + ']',
-                  ).checked = true;
-                },
-              );
-
-              ['contacts', 'sms', 'location'].forEach((permission) => {
-                document.querySelector(
-                  'input[name=unnecessary_permissions][value=' +
-                    permission +
-                    ']',
-                ).checked = true;
-              });
-            "
-            style="margin-top: 20px; margin-right: 10px"
-          >
-            Try Sample
-          </button>
-
-          <button type="submit" class="primary-btn" style="margin-top: 20px">
-            Analyze App →
-          </button>
+          <button type="button" class="primary-btn" id="sampleButton" style="margin-right: 10px;">Try Sample</button>
+          <button type="submit" class="primary-btn">Assess Permissions →</button>
         </form>
       </div>
 
-      <p style="color: #94a3b8; margin-top: 25px">
-        Note: Permissions alone do not prove that an application is malicious.
-        Review whether they are necessary for its features.
+      <p style="color: #94a3b8; margin: 24px auto 0; max-width: 760px;">
+        Note: This is an awareness assessment based on general category rules. App features vary,
+        and a permission marked unusual does not prove that an application is malicious.
+        This tool does not scan APK files.
       </p>
     </section>
-
     <footer>© 2026 CyberShield | Cyber Security Awareness Platform</footer>
+
+    <script>
+      document.getElementById("sampleButton").addEventListener("click", function () {
+        document.getElementById("app_name").value = "Simple Calculator Plus";
+        document.getElementById("app_category").value = "calculator";
+        document.querySelectorAll('input[name="permissions"]').forEach(function (box) {
+          box.checked = ["camera", "contacts", "sms"].includes(box.value);
+        });
+      });
+    </script>
   </body>
 </html>

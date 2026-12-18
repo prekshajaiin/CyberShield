@@ -4,84 +4,139 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Analysis Results | CyberShield</title>
-
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/style.css') }}"
     />
   </head>
-
   <body>
     <nav class="navbar">
       <div class="logo">🛡 CyberShield</div>
-
       <div class="nav-links">
         <a href="/">Home</a>
         <a href="/dashboard">Dashboard</a>
-        <a href="/#modules">Explore</a>
-        <a href="/#about">About</a>
+        <a href="/awareness">Learning Centre</a>
       </div>
     </nav>
 
     <section class="modules">
-      <h2>Security Analysis Results</h2>
-
+      <h2>Security Assessment Results</h2>
       <p class="section-description">
         Here is the result of your security assessment.
       </p>
 
-      <div class="module-card" style="max-width: 650px; margin: auto">
-        <h3>{{ module_name }}</h3>
+      <div
+        class="module-card"
+        style="max-width: 700px; margin: auto; text-align: left"
+      >
+        <h3 style="text-align: center">{{ module_name }}</h3>
 
+        {% if result.app_category is defined %}
+        <p><strong>Application:</strong> {{ result.app_name }}</p>
+        <p>
+          <strong>Category:</strong> {{ result.app_category.replace('_', '
+          ')|title }}
+        </p>
+        {% if result.risk_score is not none %}
+        <div style="text-align: center; padding: 22px">
+          <h1 style="color: #60a5fa; font-size: 52px; margin-bottom: 5px">
+            {{ result.risk_score }}/100
+          </h1>
+          <h2>{{ result.risk_level }} Privacy Risk</h2>
+          <p style="color: #94a3b8">
+            Indicative, category-based heuristic score
+          </p>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 18px">
+          <h2>Limited Assessment</h2>
+          <p>
+            No score is provided because there are no category-specific
+            comparison rules for this selection.
+          </p>
+        </div>
+        {% endif %}
+
+        <hr />
+        <h3 style="color: #60a5fa">Permission Assessment</h3>
+        {% if result.relevant_permissions %}
+        <p>
+          <strong>Commonly relevant:</strong> {{
+          result.relevant_permissions|join(', ') }}
+        </p>
+        {% endif %} {% if result.optional_permissions %}
+        <p>
+          <strong>Optional – review necessity:</strong> {{
+          result.optional_permissions|join(', ') }}
+        </p>
+        {% endif %} {% if result.unusual_permissions %}
+        <p>
+          <strong>Unusual for the selected category – review carefully:</strong>
+          {{ result.unusual_permissions|join(', ') }}
+        </p>
+        {% endif %} {% if result.unrecognized_permissions %}
+        <p>
+          <strong>Unrecognized – manual review needed:</strong> {{
+          result.unrecognized_permissions|join(', ') }}
+        </p>
+        {% endif %} {% if not result.relevant_permissions and not
+        result.optional_permissions and not result.unusual_permissions and not
+        result.unrecognized_permissions %}
+        <p>No permissions were selected for this assessment.</p>
+        {% endif %}
+
+        <hr />
+        <h3 style="color: #60a5fa">Explanations</h3>
+        {% if result.explanations %}
+        <ul>
+          {% for explanation in result.explanations %}
+          <li style="margin: 12px 0">{{ explanation }}</li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>
+          No specific permission concerns were identified by the selected
+          category rules.
+        </p>
+        {% endif %} {% else %}
         <div style="text-align: center; padding: 25px">
           <h1 style="color: #60a5fa; font-size: 55px">
             {{ result.risk_score }}/100
           </h1>
-
           <h2>{{ result.risk_level }} Risk</h2>
         </div>
-
         <hr />
-
         <h3 style="color: #60a5fa">Detected Warning Signs</h3>
-
         {% if result.detected_patterns %}
-
         <ul>
           {% for pattern in result.detected_patterns %}
           <li style="margin: 12px 0">{{ pattern }}</li>
           {% endfor %}
         </ul>
-
         {% else %}
-
         <p>No specific warning signs were identified.</p>
-
-        {% endif %}
+        {% endif %} {% endif %}
 
         <hr />
-
         <h3 style="color: #60a5fa">Safety Recommendations</h3>
-
         {% if result.recommendations %}
-
         <ul>
           {% for recommendation in result.recommendations %}
           <li style="margin: 12px 0">{{ recommendation }}</li>
           {% endfor %}
         </ul>
-
-        {% endif %}
-
+        {% endif %} {% if result.app_category is defined %}
         <p style="color: #94a3b8; margin-top: 25px">
-          This is an indicative assessment, not a confirmation of fraud or
-          malware.
+          This is an indicative awareness assessment, not confirmation that an
+          application is safe or malicious. Review the app's actual features,
+          developer and privacy policy before granting permissions.
         </p>
-
-        <a href="/dashboard" class="primary-btn"> Back to Dashboard </a>
+        {% endif %} {% if result.app_category is defined %}
+        <a href="/malicious-apps" class="primary-btn">Assess Another App</a>
+        {% endif %}
+        <a href="/dashboard" class="primary-btn">Back to Dashboard</a>
       </div>
     </section>
-
     <footer>© 2026 CyberShield | Cyber Security Awareness Platform</footer>
   </body>
 </html>
