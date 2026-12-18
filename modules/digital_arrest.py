@@ -1,5 +1,8 @@
 """
-digital_arrest.py - Digital Arrest Scam Detection (rule-based, indicative only)
+digital_arrest.py - Cybercrime Impersonation Scam Assessment (rule-based, indicative only)
+
+Formerly "Digital Arrest Scam Detection". The file and function names are kept so the app
+and the agreed interface (analyze_digital_arrest) keep working.
 
 Usage:
     from modules.digital_arrest import analyze_digital_arrest
@@ -7,10 +10,41 @@ Usage:
 
 Returns a dict in the shared CSAP format:
     risk_score, risk_level, detected_patterns, recommendations, disclaimer
+plus extra keys: details, stage_breakdown, stages_detected.
+
+Scoring framework
+-----------------
+Indicators are grouped into the three stages of a digital arrest scam described in:
+    Robert, S. J., Singh, V., Pandey, R. P., & Bhuyan, B. (2026). Digital arrest in
+    the cyber age: a psychological perspective on fear, authority, and consciousness.
+    Frontiers in Psychology, 17, 1726740. https://doi.org/10.3389/fpsyg.2026.1726740
+
+    Stage 1 Initiation   : authority impersonation (obedience to authority)
+    Stage 2 Manipulation : fear and urgency (threat severity, personal susceptibility,
+                           reduced self-efficacy under time pressure)
+    Stage 3 Compliance   : demand for money / sensitive information
+The paper is conceptual and gives no numeric weights. The point values below are our own
+design choices; the paper supplies the structure (stages and mechanisms), not the numbers.
+A bonus is added when all three stages appear together, because the paper describes
+scams as a process in which these stages build on each other.
 """
 import re
 
+MODULE_NAME = "Cybercrime Impersonation Scam Assessment"
 MAX_INPUT_CHARS = 5000
+
+# Official sources behind the indicators (Indian government advisories)
+REFERENCES = [
+    "MHA (PIB), Alert against incidents of 'Blackmail' and 'Digital Arrest' by cyber criminals "
+    "impersonating State/UT Police, NCB, CBI, RBI and other law enforcement agencies: "
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2020570",
+    "MHA (PIB), Incidents of Digital Arrest, 25 March 2025: "
+    "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2114750",
+    "I4C public advisory: CBI, police, customs, ED and judges do not arrest people on a video call. "
+    "Report on helpline 1930 or https://cybercrime.gov.in",
+    "Robert, Singh, Pandey & Bhuyan (2026), Frontiers in Psychology 17:1726740, "
+    "https://doi.org/10.3389/fpsyg.2026.1726740 (research framework: authority, fear, urgency, compliance)",
+]
 
 # Reusable pieces for money-demand patterns
 AMT = r"(?:₹|rs\.?|inr|rupees)\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:k|lakhs?|crores?))?"
@@ -45,7 +79,7 @@ INDICATORS = [
             r"arrest\s+warrant", r"warrant\s+(has\s+been\s+)?(issued|against)", r"you\s+(will|shall)\s+be\s+arrested",
             r"(will|going\s+to)\s+(be\s+)?arrest", r"money\s+laundering", r"\bfir\b\s+(has\s+been\s+)?(registered|filed)",
             r"case\s+(has\s+been\s+)?(registered|filed)\s+against", r"illegal\s+(parcel|package|items|goods)",
-            r"drugs?\s+(found|in\s+(your\s+)?(parcel|package))", r"your\s+(aadhaar|sim|number)\s+(is|was|has\s+been)\s+(used|linked|misused)",
+            r"drugs?\s+(found|in\s+(your\s+)?(parcel|package))",
             r"legal\s+action", r"jail",
             r"(face|facing|lead\s+to|result\s+in)\s+(serious\s+|severe\s+|strict\s+)?(legal\s+|criminal\s+)?(consequences|action|charges|penalt\w+)",
             r"(serious|severe|strict)\s+(legal\s+)?(consequences|action)",
@@ -93,11 +127,49 @@ INDICATORS = [
             r"video\s+call\s+(is\s+)?(mandatory|compulsory)", r"remain\s+(on|under)\s+(camera|surveillance|observation)",
         ],
     ),
+    (
+        "Personalised accusation",
+        10,
+        "Scammers name your Aadhaar, SIM, parcel or account to make the threat feel real (perceived susceptibility).",
+        [
+            r"your\s+(aadhaar|pan|sim|mobile\s+number|phone\s+number|number|bank\s+account|account|passport)\b.{0,40}\b(is|was|has\s+been|have\s+been)\s+(used|linked|misused|involved|found|connected|registered)",
+            r"(parcel|package|courier)\s+(in|under)\s+your\s+name",
+            r"(registered|booked)\s+in\s+your\s+name",
+            r"linked\s+to\s+(an?\s+)?(money\s+laundering|illegal|criminal|terror|fraud|drug)",
+            r"found\s+in\s+your\s+(parcel|package|account|name)",
+        ],
+    ),
+    (
+        "Request for sensitive information or remote access",
+        15,
+        "Disclosing Aadhaar, OTP, bank details or sharing your screen is a typical compliance demand.",
+        [
+            r"(?<!not )(?<!never )(?<!n't )\b(share|send|give|provide|tell|read\s+out)\s+(me\s+|us\s+)?(your\s+)?(aadhaar|pan\s+(card|number)|otp|pin|cvv|passcode|password|bank\s+(account\s+)?(details|number)|card\s+(details|number))",
+            r"(?<!not )(?<!never )(?<!n't )\b(share|show)\s+(your\s+)?screen",
+            r"(?<!not )(?<!never )(?<!n't )\b(install|download)\s+.{0,30}\b(anydesk|teamviewer|quicksupport|remote\s+(access|support)\s+app)",
+            r"verify\s+your\s+(identity|aadhaar|account)\s+(details|now|immediately)",
+        ],
+    ),
 ]
 
 # Combination bonus: the classic scam chain is authority + threat + money.
 # Kept small so the cap of 100 and the plan's weights still dominate.
-COMBO_BONUS = 0
+STAGE_OF = {
+    "Digital arrest reference": "1_authority",
+    "Authority impersonation": "1_authority",
+    "Arrest or legal threat": "2_fear_urgency",
+    "Personalised accusation": "2_fear_urgency",
+    "Secrecy, urgency or pressure to comply": "2_fear_urgency",
+    "Demand for money": "3_compliance",
+    "Request for sensitive information or remote access": "3_compliance",
+}
+STAGE_NAMES = {
+    "1_authority": "Stage 1: Authority impersonation",
+    "2_fear_urgency": "Stage 2: Fear and urgency",
+    "3_compliance": "Stage 3: Compliance demand",
+}
+# Extra points when all three stages appear together (the full scam process)
+FULL_CHAIN_BONUS = 15
 
 RECOMMENDATIONS = [
     "Hang up. There is no such thing as 'digital arrest' under Indian law.",
@@ -114,8 +186,8 @@ LOW_RECOMMENDATIONS = [
 ]
 
 DISCLAIMER = (
-    "This is an indicative, rule-based awareness score, not a confirmed verdict. "
-    "A low score does not guarantee safety, and a high score is not proof of fraud."
+    "This is an indicative, project-specific heuristic, not a scientifically validated probability "
+    "or a confirmed verdict. A low score does not guarantee safety, and a high score is not proof of fraud."
 )
 
 
@@ -160,20 +232,47 @@ def analyze_digital_arrest(text):
             score += points
             detected.append({
                 "indicator": label,
+                "stage": STAGE_NAMES[STAGE_OF[label]],
                 "points": points,
                 "explanation": explanation,
                 "matched_text": sorted(set(matches))[:5],
             })
 
+    # Per-stage totals (points earned vs. points possible for that stage)
+    stage_breakdown = {}
+    for key, name in STAGE_NAMES.items():
+        possible = sum(w for lbl, w, _, _ in INDICATORS if STAGE_OF[lbl] == key)
+        earned = sum(d["points"] for d in detected if d["stage"] == name)
+        stage_breakdown[name] = {
+            "points": earned,
+            "percent": min(100, round(100 * earned / possible)) if possible else 0,
+        }
+    stages_detected = [n for n, v in stage_breakdown.items() if v["points"] > 0]
+
+    # Full process: authority + fear/urgency + compliance demand together
+    if len(stages_detected) == 3:
+        score += FULL_CHAIN_BONUS
+        detected.append({
+            "indicator": "Full scam chain",
+            "stage": "All three stages",
+            "points": FULL_CHAIN_BONUS,
+            "explanation": "Authority, fear/urgency and a compliance demand together match the full digital arrest process.",
+            "matched_text": [],
+        })
+
     score = min(score, 100)
     level = _risk_level(score)
 
     return {
+        "module": MODULE_NAME,
         "risk_score": score,
         "risk_level": level,
         "detected_patterns": [d["indicator"] for d in detected],
         "details": detected,
+        "stage_breakdown": stage_breakdown,
+        "stages_detected": stages_detected,
         "recommendations": RECOMMENDATIONS if score > 25 else LOW_RECOMMENDATIONS,
+        "references": REFERENCES,
         "disclaimer": DISCLAIMER,
     }
 
@@ -267,6 +366,16 @@ TEST_CASES = [
     (
         "Legit: bill reminder",
         "Please pay ₹500 for the electricity bill by Friday.",
+        "Low",
+    ),
+    (
+        "Personalised accusation + sensitive info",
+        "Your Aadhaar has been linked to a money laundering case. Share your OTP and bank details to verify.",
+        "Medium",
+    ),
+    (
+        "Legit: bank warning about OTP",
+        "Never share your OTP with anyone. Our staff will never ask for your OTP or PIN.",
         "Low",
     ),
     ("Empty", "   ", "ERROR"),
